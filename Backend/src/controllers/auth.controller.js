@@ -1,6 +1,7 @@
 import UserModel from '../models/user.model.js';
 import jwt from 'jsonwebtoken';
 import { config } from '../config/config.js';
+import { sendWelcomeEmail } from '../services/email.service.js';
 
 async function sendTokenRequest(user, res, message) {
   const Token = jwt.sign({
@@ -53,6 +54,11 @@ export async function RegisterController(req, res) {
       fullname,
       contact,
       role: isSeller ? "seller" : "buyer",
+    });
+
+    // Send welcome email without blocking registration response
+    sendWelcomeEmail(user).catch((emailError) => {
+      console.error("Failed to send welcome email:", emailError.message);
     });
 
     await sendTokenRequest(user, res, "user register successfully");
