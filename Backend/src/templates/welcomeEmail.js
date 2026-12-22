@@ -12,7 +12,7 @@ function escapeHtml(text) {
 export function welcomeEmail(fullname = 'there') {
   const safeName = escapeHtml(
     String(fullname ?? 'there').trim() || 'there'
-  ).toUpperCase();
+  );
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -24,145 +24,113 @@ export function welcomeEmail(fullname = 'there') {
   <style>
     @media only screen and (max-width: 600px) {
       .email-shell {
-        padding: 12px 6px !important;
+        padding: 0 !important;
       }
       .email-container {
         width: 100% !important;
-        border-radius: 14px !important;
       }
-      .email-pad {
-        padding-left: 18px !important;
-        padding-right: 18px !important;
+      .pad-x {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
       }
-      .brand-wordmark {
-        font-size: 32px !important;
-        letter-spacing: 8px !important;
-      }
-      .greeting-title {
-        font-size: 24px !important;
-      }
-      .pillar-cell {
+      .diptych-left {
         display: block !important;
         width: 100% !important;
-        padding: 8px 0 !important;
-        border-right: 0 !important;
-        border-bottom: 1px solid #242424 !important;
+        padding: 0 0 6px 0 !important;
       }
-      .pillar-cell-last {
+      .diptych-right {
         display: block !important;
         width: 100% !important;
-        padding: 8px 0 0 0 !important;
-        border-bottom: 0 !important;
+        padding: 0 !important;
       }
-      .gallery-col {
-        display: block !important;
-        width: 100% !important;
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-        padding-bottom: 12px !important;
+      .greeting-h1 {
+        font-size: 26px !important;
       }
-      .gallery-col-last {
-        display: block !important;
-        width: 100% !important;
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-        padding-bottom: 0 !important;
-      }
-      .closing-tagline {
-        font-size: 13px !important;
-        letter-spacing: 1.5px !important;
+      .masthead-logo {
+        font-size: 22px !important;
+        letter-spacing: 6px !important;
       }
     }
   </style>
 </head>
-<body style="margin: 0; padding: 0; background-color: #070707; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; color: #f5f5f5; -webkit-font-smoothing: antialiased;">
-  <!-- Hidden Preheader Text for Inbox Preview -->
+<body style="margin: 0; padding: 0; background-color: #000000; color: #f4f2ee; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased;">
+  <!-- Inbox preview text -->
   <div style="display: none; font-size: 1px; line-height: 1px; max-height: 0; max-width: 0; opacity: 0; overflow: hidden; mso-hide: all;">
-    Your style journey starts here. Fresh fits, bold expressions &amp; everyday essentials made to stand out.
+    You're in. Fresh fits, bold expressions and everyday essentials made to stand out.
   </div>
 
-  <!-- Outer Canvas -->
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="email-shell" style="background-color: #070707; padding: 36px 14px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="email-shell" style="background-color: #000000; padding: 28px 0;">
     <tr>
       <td align="center">
 
-        <!-- Main Card Container -->
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" class="email-container" style="width: 600px; max-width: 100%; background-color: #101010; border: 1px solid #262626; border-radius: 18px; overflow: hidden;">
+        <!-- Main 600px Zine Container -->
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" class="email-container" style="width: 600px; max-width: 100%; background-color: #0a0a0a;">
 
-          <!-- Top Brand Accent Stripe -->
+          <!-- Masthead -->
           <tr>
-            <td style="height: 4px; background: linear-gradient(90deg, #ff9900 0%, #ffbb33 50%, #ff9900 100%); background-color: #ff9900; font-size: 0; line-height: 0;">&nbsp;</td>
-          </tr>
-
-          <!-- Editorial Branded Header -->
-          <tr>
-            <td class="email-pad" align="center" style="padding: 36px 32px 26px 32px; background-color: #0c0c0c; border-bottom: 1px solid #1f1f1f;">
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+            <td class="pad-x" style="padding: 26px 28px 20px 28px; border-bottom: 1px solid #1f1f1f;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td align="center">
-                    <span class="brand-wordmark" style="font-family: 'Trebuchet MS', 'Arial Black', 'Segoe UI', Arial, sans-serif; font-size: 38px; font-weight: 900; letter-spacing: 12px; color: #ffffff; line-height: 1; display: inline-block; padding-left: 12px;">
-                      SNITCH<span style="color: #ff9900; letter-spacing: 0;">.</span>
+                  <td align="left" valign="middle">
+                    <span class="masthead-logo" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 900; letter-spacing: 7px; color: #f4f2ee; line-height: 1;">
+                      SNITCH
                     </span>
                   </td>
-                </tr>
-                <tr>
-                  <td align="center" style="padding-top: 12px;">
-                    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-                      <tr>
-                        <td width="32" valign="middle" style="font-size: 0; line-height: 0;">
-                          <div style="height: 1px; background-color: #3a3a3a; width: 32px;"></div>
-                        </td>
-                        <td style="padding: 0 12px; font-size: 10px; font-weight: 600; letter-spacing: 3px; color: #8c8c8c; text-transform: uppercase;">
-                          STREETWEAR &nbsp;&bull;&nbsp; INDIA
-                        </td>
-                        <td width="32" valign="middle" style="font-size: 0; line-height: 0;">
-                          <div style="height: 1px; background-color: #3a3a3a; width: 32px;"></div>
-                        </td>
-                      </tr>
-                    </table>
+                  <td align="right" valign="middle">
+                    <span style="font-family: 'Courier New', Courier, monospace; font-size: 11px; letter-spacing: 1.5px; color: #7a7a7a; text-transform: uppercase;">
+                      New Member
+                    </span>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- Personalized Greeting Block -->
+          <!-- Greeting Copy -->
           <tr>
-            <td class="email-pad" style="padding: 34px 32px 26px 32px; text-align: left; background-color: #101010;">
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 16px;">
-                <tr>
-                  <td style="background-color: #1f1708; border: 1px solid #4d3300; border-radius: 999px; padding: 5px 14px;">
-                    <span style="font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #ffaa22; text-transform: uppercase;">
-                      WELCOME TO THE CLUB
-                    </span>
-                  </td>
-                </tr>
-              </table>
-
-              <h1 class="greeting-title" style="margin: 0 0 8px 0; font-size: 28px; font-weight: 800; letter-spacing: 0.5px; color: #ffffff; line-height: 1.2;">
-                HEY ${safeName},
+            <td class="pad-x" style="padding: 36px 28px 30px 28px; text-align: left;">
+              <h1 class="greeting-h1" style="margin: 0 0 12px 0; font-size: 30px; font-weight: 700; letter-spacing: -0.4px; color: #f4f2ee; line-height: 1.15;">
+                Hey ${safeName},
               </h1>
-
-              <p style="margin: 0 0 14px 0; font-size: 13px; font-weight: 700; letter-spacing: 1.8px; color: #ff9900; line-height: 1.4; text-transform: uppercase;">
-                THANKS FOR JOINING THE SNITCH FAMILY.
+              <p style="margin: 0 0 14px 0; font-size: 13px; font-weight: 700; letter-spacing: 1.6px; color: #f4f2ee; text-transform: uppercase; line-height: 1.4;">
+                Thanks for joining the Snitch family.
               </p>
-
-              <p style="margin: 0; font-size: 15px; font-weight: 400; color: #b8b8b8; line-height: 1.65;">
+              <p style="margin: 0; max-width: 460px; font-size: 15px; font-weight: 400; color: #a8a8a8; line-height: 1.6;">
                 Your style journey starts here. Explore fresh fits, bold expressions and everyday essentials made to stand out.
               </p>
             </td>
           </tr>
 
-          <!-- Main Hero Illustration (Cloudinary image 1) -->
+          <!-- Full-Bleed Hero Illustration -->
           <tr>
-            <td class="email-pad" style="padding: 0 32px 22px 32px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border: 1px solid #262626; border-radius: 12px; overflow: hidden; background-color: #161616;">
+            <td style="padding: 0 0 6px 0; font-size: 0; line-height: 0;">
+              <img
+                src="${emailAssets.hero}"
+                alt="SNITCH Streetwear Hero Illustration"
+                width="600"
+                style="display: block; width: 100%; max-width: 100%; height: auto; border: 0;"
+              />
+            </td>
+          </tr>
+
+          <!-- Two-Column Diptych (Images 2 & 3) -->
+          <tr>
+            <td style="padding: 0 0 6px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td>
+                  <td width="50%" valign="top" class="diptych-left" style="padding-right: 3px; font-size: 0; line-height: 0;">
                     <img
-                      src="${emailAssets.hero}"
-                      alt="SNITCH Streetwear Hero Illustration"
-                      width="536"
+                      src="${emailAssets.illustrationOne}"
+                      alt="SNITCH Graphic Illustration One"
+                      width="297"
+                      style="display: block; width: 100%; max-width: 100%; height: auto; border: 0;"
+                    />
+                  </td>
+                  <td width="50%" valign="top" class="diptych-right" style="padding-left: 3px; font-size: 0; line-height: 0;">
+                    <img
+                      src="${emailAssets.illustrationTwo}"
+                      alt="SNITCH Graphic Illustration Two"
+                      width="297"
                       style="display: block; width: 100%; max-width: 100%; height: auto; border: 0;"
                     />
                   </td>
@@ -171,115 +139,35 @@ export function welcomeEmail(fullname = 'there') {
             </td>
           </tr>
 
-          <!-- Editorial Brand Pillar Strip -->
+          <!-- Full-Bleed Centerpiece (Image 4) -->
           <tr>
-            <td class="email-pad" style="padding: 0 32px 28px 32px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #151515; border: 1px solid #242424; border-radius: 10px;">
-                <tr>
-                  <td width="33.33%" align="center" class="pillar-cell" style="padding: 13px 8px; border-right: 1px solid #242424;">
-                    <span style="font-size: 10px; font-weight: 700; letter-spacing: 1.8px; color: #e5e5e5; text-transform: uppercase;">
-                      <span style="color: #ff9900;">&#9679;</span>&nbsp; FRESH DROPS
-                    </span>
-                  </td>
-                  <td width="33.33%" align="center" class="pillar-cell" style="padding: 13px 8px; border-right: 1px solid #242424;">
-                    <span style="font-size: 10px; font-weight: 700; letter-spacing: 1.8px; color: #e5e5e5; text-transform: uppercase;">
-                      <span style="color: #ff9900;">&#9679;</span>&nbsp; BOLD FITS
-                    </span>
-                  </td>
-                  <td width="33.33%" align="center" class="pillar-cell-last" style="padding: 13px 8px;">
-                    <span style="font-size: 10px; font-weight: 700; letter-spacing: 1.8px; color: #e5e5e5; text-transform: uppercase;">
-                      <span style="color: #ff9900;">&#9679;</span>&nbsp; EXPRESS DELIVERY
-                    </span>
-                  </td>
-                </tr>
-              </table>
+            <td style="padding: 0; font-size: 0; line-height: 0;">
+              <img
+                src="${emailAssets.illustrationThree}"
+                alt="SNITCH Graphic Illustration Three"
+                width="600"
+                style="display: block; width: 100%; max-width: 100%; height: auto; border: 0;"
+              />
             </td>
           </tr>
 
-          <!-- Gallery Section Header -->
+          <!-- Clean Editorial CTA Strip -->
           <tr>
-            <td class="email-pad" style="padding: 0 32px 14px 32px;">
+            <td class="pad-x" style="padding: 34px 28px; text-align: left; background-color: #0a0a0a;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td style="font-size: 11px; font-weight: 700; letter-spacing: 2.2px; color: #8c8c8c; text-transform: uppercase;">
-                    INSIDE THE SNITCH VIBE
+                  <td valign="middle" align="left">
+                    <p style="margin: 0; font-size: 13px; color: #8c8c8c; line-height: 1.5;">
+                      Ready to pick your first fit?
+                    </p>
                   </td>
-                  <td align="right" style="font-size: 11px; color: #ff9900; letter-spacing: 1px;">
-                    01 &mdash; 03
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- Illustration Gallery: Row 1 (Images 2 & 3) -->
-          <tr>
-            <td class="email-pad" style="padding: 0 32px 14px 32px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td width="50%" valign="top" class="gallery-col" style="padding-right: 7px;">
-                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border: 1px solid #262626; border-radius: 12px; overflow: hidden; background-color: #161616;">
-                      <tr>
-                        <td>
-                          <img
-                            src="${emailAssets.illustrationOne}"
-                            alt="SNITCH Graphic Illustration One"
-                            width="261"
-                            style="display: block; width: 100%; max-width: 100%; height: auto; border: 0;"
-                          />
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                  <td width="50%" valign="top" class="gallery-col-last" style="padding-left: 7px;">
-                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border: 1px solid #262626; border-radius: 12px; overflow: hidden; background-color: #161616;">
-                      <tr>
-                        <td>
-                          <img
-                            src="${emailAssets.illustrationTwo}"
-                            alt="SNITCH Graphic Illustration Two"
-                            width="261"
-                            style="display: block; width: 100%; max-width: 100%; height: auto; border: 0;"
-                          />
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- Illustration Gallery: Row 2 (Image 4) -->
-          <tr>
-            <td class="email-pad" style="padding: 0 32px 30px 32px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border: 1px solid #262626; border-radius: 12px; overflow: hidden; background-color: #161616;">
-                <tr>
-                  <td>
-                    <img
-                      src="${emailAssets.illustrationThree}"
-                      alt="SNITCH Graphic Illustration Three"
-                      width="536"
-                      style="display: block; width: 100%; max-width: 100%; height: auto; border: 0;"
-                    />
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- CTA Button -->
-          <tr>
-            <td class="email-pad" align="center" style="padding: 0 32px 34px 32px;">
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td align="center" style="border-radius: 999px; background-color: #ff9900;">
+                  <td valign="middle" align="right">
                     <a
                       href="http://localhost:5173"
                       target="_blank"
-                      style="display: inline-block; padding: 14px 34px; font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #0a0a0a; text-decoration: none; text-transform: uppercase; border-radius: 999px;"
+                      style="display: inline-block; background-color: #f4f2ee; color: #0a0a0a; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; text-decoration: none; padding: 12px 24px;"
                     >
-                      EXPLORE SNITCH &nbsp;&rarr;
+                      Shop Now
                     </a>
                   </td>
                 </tr>
@@ -287,45 +175,39 @@ export function welcomeEmail(fullname = 'there') {
             </td>
           </tr>
 
-          <!-- Closing Branded Illustration (Cloudinary image 5) -->
+          <!-- Full-Bleed Closing Illustration (Image 5) -->
           <tr>
-            <td class="email-pad" style="padding: 0 32px 28px 32px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border: 1px solid #262626; border-radius: 12px; overflow: hidden; background-color: #161616;">
+            <td style="padding: 0; font-size: 0; line-height: 0;">
+              <img
+                src="${emailAssets.closing}"
+                alt="SNITCH Closing Brand Illustration"
+                width="600"
+                style="display: block; width: 100%; max-width: 100%; height: auto; border: 0;"
+              />
+            </td>
+          </tr>
+
+          <!-- Minimal Colophon Footer -->
+          <tr>
+            <td class="pad-x" style="padding: 30px 28px 34px 28px; background-color: #0a0a0a; border-top: 1px solid #1f1f1f; text-align: left;">
+              <p style="margin: 0 0 6px 0; font-size: 12px; font-weight: 700; letter-spacing: 1.8px; color: #f4f2ee; text-transform: uppercase; line-height: 1.5;">
+                Stay bold. Stay original. Stay Snitch.
+              </p>
+              <p style="margin: 0 0 22px 0; font-size: 13px; color: #8c8c8c; line-height: 1.5;">
+                Welcome to the family.
+              </p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top: 1px solid #1a1a1a;">
                 <tr>
-                  <td>
-                    <img
-                      src="${emailAssets.closing}"
-                      alt="SNITCH Closing Brand Illustration"
-                      width="536"
-                      style="display: block; width: 100%; max-width: 100%; height: auto; border: 0;"
-                    />
+                  <td style="padding-top: 16px; font-family: 'Courier New', Courier, monospace; font-size: 10px; color: #5c5c5c; letter-spacing: 0.6px; line-height: 1.6;">
+                    SNITCH &mdash; Sent because you signed up for an account.<br />
+                    &copy; 2026 SNITCH. All rights reserved.
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- Editorial Sign-Off & Footer -->
-          <tr>
-            <td class="email-pad" style="padding: 28px 32px 34px 32px; text-align: center; background-color: #0b0b0b; border-top: 1px solid #1f1f1f;">
-              <p class="closing-tagline" style="margin: 0 0 8px 0; font-size: 14px; font-weight: 800; letter-spacing: 2.5px; color: #ffffff; line-height: 1.5; text-transform: uppercase;">
-                STAY BOLD. STAY ORIGINAL. STAY SNITCH.
-              </p>
-              <p style="margin: 0 0 22px 0; font-size: 14px; color: #ff9900; font-weight: 500; line-height: 1.5;">
-                Welcome to the family.
-              </p>
-              <div style="width: 48px; height: 1px; background-color: #2e2e2e; margin: 0 auto 18px auto;"></div>
-              <p style="margin: 0 0 6px 0; font-size: 11px; color: #6f6f6f; letter-spacing: 0.4px; line-height: 1.5;">
-                You&#39;re receiving this email because you created a SNITCH account.
-              </p>
-              <p style="margin: 0; font-size: 11px; color: #525252; letter-spacing: 1px;">
-                &copy; 2026 SNITCH. ALL RIGHTS RESERVED.
-              </p>
-            </td>
-          </tr>
-
         </table>
-        <!-- /Main Card Container -->
 
       </td>
     </tr>
