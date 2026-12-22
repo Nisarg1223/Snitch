@@ -9,7 +9,7 @@ import SellerProductDetails from './features/products/pages/SellerProductDetails
 import Cart from './features/cart/pages/Cart.jsx';
 import Applayout from './Applayout.jsx';
 import NotFound from './features/shared/pages/NotFound.jsx';
-
+import Terms from './features/auth/pages/Terms.jsx';
 const AllRoutes = () => {
   return (
     <Routes>
@@ -78,6 +78,8 @@ const AllRoutes = () => {
           </Protected>
         }
       />
+      <Route 
+       path="/terms" element={<Terms/>}/>
     </Routes>
   );
 };

@@ -364,8 +364,8 @@ const Login = () => {
                     />
                     <span className="auth-checkbox-box" />
                     <span className="auth-checkbox-label-text">
-                      I agree to all <a href="#terms">Terms</a>,{' '}
-                      <a href="#privacy">Privacy Policy</a> and Fees
+                      I agree to all <Link to="/terms">Terms & Conditions</Link>,{' '}
+                     <Link to="/terms">Privacy Policy</Link> 
                     </span>
                   </label>
                   {errors.agreeTerms && (
