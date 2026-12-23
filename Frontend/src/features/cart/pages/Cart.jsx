@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useCart } from '../hook/useCart.js';
 import './Cart.css';
-
+import { useRazorpay } from "react-razorpay";
 const extractVariantAttributes = (attrs) => {
   if (!attrs) return [];
   if (attrs instanceof Map) return Array.from(attrs.entries());
@@ -30,6 +30,7 @@ const formatPrice = (amount, currency = 'INR') => {
 const Cart = () => {
   const navigate = useNavigate();
   const user = useSelector((state) => state.auth?.user);
+  const { error, isLoading, Razorpay } = useRazorpay();
   const {
     cartItems,
     cartCount,
@@ -40,6 +41,7 @@ const Cart = () => {
     handleIncrementCartItem,
     handleDecrementCartItem,
     handleDeleteCartItem,
+    handleCreateCartOrder
   } = useCart();
 
   const [loading, setLoading] = useState(true);
@@ -139,11 +141,39 @@ const Cart = () => {
     }
   };
 
-  const handleProceedToBuy = () => {
-    showToast('Redirecting to checkout...');
-    // Future checkout flow hook / route
-  };
+  // const handleProceedToBuy = () => {
+  //   showToast('Redirecting to checkout...');
+  //   // Future checkout flow hook / route
+  // };
 
+   async function handleCheckOut(){
+    const order = await handleCreateCartOrder();
+    console.log(order);
+
+     const options = {
+      key: "rzp_test_U3gWjNnaVSn2gq",
+      amount: order.amount, // Amount in paise
+      currency: order.currency,
+      name: "Snitch",
+      description: "Test Transaction",
+      order_id: order.id, // Generate order_id on server
+      handler: (response) => {
+        console.log(response);
+        alert("Payment Successful!");
+      },
+      prefill: {
+        name: user?.fullname,
+        email: user?.email,
+        contact: user?.contact,
+      },
+      theme: {
+        color: "#F37254",
+      },
+    };
+
+    const razorpayInstance = new Razorpay(options);
+    razorpayInstance.open();
+   }
   return (
     <div className="amz-cart-root">
       {/* Toast Alert */}
@@ -373,7 +403,9 @@ const Cart = () => {
               <button
                 type="button"
                 className="amz-cart-btn-proceed"
-                onClick={handleProceedToBuy}
+                onClick = {
+                  handleCheckOut
+                }
               >
                 Proceed to Buy
               </button>

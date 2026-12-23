@@ -2,6 +2,8 @@ import mongoose from 'mongoose';
 import cartModel from '../models/cart.model.js';
 import productModel from '../models/product.model.js';
 import { stockOfVariant } from '../dao/product.dao.js';
+import { createOrder } from '../services/payment.service.js';
+
 
 export const addToCart = async (req, res) => {
     try {
@@ -395,3 +397,13 @@ export const deleteCartItem = async (req, res) => {
         });
     }
 };
+
+export const createOrderController = async(req,res)=>{
+
+    const order = await createOrder({amount:1,currency:"INR"});
+    return res.status(200).json({
+        message:"Order created successfully",
+        success:true,
+        order
+    })
+}

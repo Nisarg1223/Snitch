@@ -5,7 +5,8 @@ import {
     getCart, 
     IncrementCartItemApi, 
     DecrementCartItemApi,
-    DeleteCartItemApi 
+    DeleteCartItemApi ,
+    createCartOrder,
 } from '../service/cart.service.js';
 import { 
     addItems, 
@@ -78,6 +79,12 @@ export const useCart = () => {
     return data;
 }, [dispatch]);
 
+
+    const handleCreateCartOrder = async()=>{
+        const data = await createCartOrder();
+        return data.order;
+
+    }
     return {
         cartItems,
         cartCount,
@@ -87,6 +94,7 @@ export const useCart = () => {
         handleGetCart,
         handleIncrementCartItem,
         handleDecrementCartItem,
-        handleDeleteCartItem
+        handleDeleteCartItem,
+        handleCreateCartOrder
     };
 };

@@ -45,3 +45,9 @@ export const DeleteCartItemApi = async ({ productId, variantId }) => {
     const response = await api.delete(url);
     return response.data;
 };
+
+export const createCartOrder = async () =>{
+    const response = await api.post("/payment/create/order");
+    return response.data;
+    
+}

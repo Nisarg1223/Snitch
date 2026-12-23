@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { authenticateUser } from '../middlewares/auth.middleware.js';
 import { validateAddToCart,validateIncrementCartItemQuantity, validateDecrementCartItemQuantity,validateDeleteCartItem } from '../validator/card.validator.js';
-import { addToCart, getCart,IncrementCartItemQuantity,DecrementCartItemQuantity,deleteCartItem } from '../controllers/cart.controller.js';
+import { addToCart, getCart,IncrementCartItemQuantity,DecrementCartItemQuantity,deleteCartItem,createOrderController} from '../controllers/cart.controller.js';
 
 const cartRouter = Router();
 
@@ -18,5 +18,5 @@ cartRouter.patch('/quantity/decrement/:productId', authenticateUser, validateDec
 cartRouter.delete('/remove/:productId/:variantId', authenticateUser, validateDeleteCartItem, deleteCartItem);
 cartRouter.delete('/remove/:productId', authenticateUser, validateDeleteCartItem, deleteCartItem);
 //payment.
-cartRouter.post("/payment/create/order",authenticateUser);
+cartRouter.post("/payment/create/order",authenticateUser,createOrderController);
 export default cartRouter;
