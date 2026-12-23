@@ -154,27 +154,45 @@ const Cart = () => {
       )}
 
       {/* 2. Main Content */}
-      <main className="amz-cart-main-container">
+      <main
+        className={`amz-cart-main-container ${
+          loading || cartItems.length === 0 ? 'amz-cart-main-centered' : ''
+        }`}
+      >
         {/* Left Column: Cart Box */}
-        <section className="amz-cart-box-card">
-          <div className="amz-cart-header-row">
-            <h1 className="amz-cart-title">Shopping Cart</h1>
-            {cartItems.length > 0 && (
-              <span className="amz-cart-header-price-label">Price</span>
-            )}
-          </div>
-          <hr className="amz-cart-divider" />
+        <section
+          className={`amz-cart-box-card ${
+            loading || cartItems.length === 0 ? 'amz-cart-box-centered' : ''
+          }`}
+        >
+          {!loading && cartItems.length > 0 && (
+            <>
+              <div className="amz-cart-header-row">
+                <h1 className="amz-cart-title">Shopping Cart</h1>
+                <span className="amz-cart-header-price-label">Price</span>
+              </div>
+              <hr className="amz-cart-divider" />
+            </>
+          )}
 
-          {/* Skeleton Loader */}
+          {/* Animated Loader */}
           {loading ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', padding: '16px 0' }}>
-              <div className="amz-cart-skeleton-box" style={{ height: '110px', width: '100%' }} />
-              <div className="amz-cart-skeleton-box" style={{ height: '110px', width: '100%' }} />
+            <div className="amz-cart-empty-box">
+              <img
+                src="/Grocery%20cart%20Loader.gif"
+                alt="Loading your Snitch cart..."
+                className="amz-cart-loader-gif"
+              />
+              <p className="amz-cart-empty-desc">Loading your cart...</p>
             </div>
           ) : cartItems.length === 0 ? (
             /* Empty State */
             <div className="amz-cart-empty-box">
-              <div className="amz-cart-empty-icon">🛒</div>
+              <img
+                src="/Grocery%20cart%20Loader.gif"
+                alt="Empty shopping cart animation"
+                className="amz-cart-loader-gif"
+              />
               <h2 className="amz-cart-empty-title">Your Snitch Cart is empty</h2>
               <p className="amz-cart-empty-desc">
                 Your shopping cart is waiting. Give it purpose – explore our catalog and add items you love.
