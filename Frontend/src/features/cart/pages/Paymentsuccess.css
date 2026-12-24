@@ -1,6 +1,7 @@
 /* ============================================================
-   SNITCH PAY — PAYMENT SUCCESS PAGE
-   Bold emerald green canvas with 3D comic coin illustrations
+   SNITCH — PAYMENT SUCCESS PAGE
+   Soft pastel mint gradient, generated 3D illustration,
+   countdown redirect, and clean Razorpay-style receipt card
    ============================================================ */
 
 .ps-page {
@@ -8,414 +9,297 @@
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
-  background-color: #16db59;
-  color: #0b0d0b;
+  background: radial-gradient(circle at 50% 34%, #edfff0 0%, #cff7d5 48%, #a6eea9 100%);
+  color: #111827;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
   overflow: hidden;
   box-sizing: border-box;
 }
 
-/* ---------- Top Header ---------- */
-.ps-topbar {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  padding: 20px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  box-sizing: border-box;
-}
-
-.ps-topbar-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: #0b0d0b;
-}
-
-.ps-mini-badge {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  background-color: #0b0d0b;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 900;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-
-.ps-topbar-name {
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: -0.2px;
-  color: #0b0d0b;
-}
-
-.ps-topbar-sep {
-  color: rgba(11, 13, 11, 0.35);
-  font-weight: 300;
-}
-
-.ps-topbar-tag {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: rgba(11, 13, 11, 0.72);
-}
-
-.ps-topbar-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background-color: #ffffff;
-  color: #0b0d0b;
-  border: 2px solid #0b0d0b;
-  border-radius: 999px;
-  padding: 8px 18px;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 2px 2px 0 #0b0d0b;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.ps-topbar-pill:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 #0b0d0b;
-}
-
-/* ---------- 3D Coin Art Layer ---------- */
-.ps-coins-layer {
+/* Soft organic wavy corner shapes */
+.ps-blob {
   position: absolute;
-  inset: 0;
   pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
+  background: rgba(114, 226, 121, 0.42);
+  border-radius: 58% 42% 62% 38% / 44% 56% 44% 56%;
+  z-index: 0;
 }
 
-.ps-coin {
-  position: absolute;
-  height: auto;
-  will-change: transform;
+.ps-blob-tl {
+  width: clamp(220px, 32vw, 440px);
+  height: clamp(200px, 28vw, 380px);
+  top: -120px;
+  left: -110px;
 }
 
-/* Left tilted pair */
-.ps-coin-left-back {
-  width: clamp(140px, 19vw, 270px);
-  top: 12%;
-  left: 16%;
-  transform: rotate(12deg);
-  animation: ps-float-b 5.4s ease-in-out infinite;
+.ps-blob-br {
+  width: clamp(240px, 34vw, 480px);
+  height: clamp(220px, 30vw, 420px);
+  bottom: -140px;
+  right: -120px;
 }
 
-.ps-coin-left-front {
-  width: clamp(150px, 21vw, 295px);
-  top: 23%;
-  left: 5%;
-  transform: rotate(-16deg);
-  animation: ps-float-a 4.6s ease-in-out infinite;
-}
-
-/* Right stacked coin tower */
-.ps-coin-stack-wrap {
-  position: absolute;
-  top: 1%;
-  right: 12%;
-  width: clamp(200px, 27vw, 390px);
-  animation: ps-float-a 6s ease-in-out infinite;
-}
-
-.ps-stack-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.ps-drop-coin {
-  animation: ps-drop-bounce 2.8s ease-in-out infinite;
-  transform-origin: center;
-}
-
-/* Bottom-right peeking coins */
-.ps-coin-br-1 {
-  width: clamp(150px, 22vw, 310px);
-  bottom: -95px;
-  right: -35px;
-  transform: rotate(-14deg);
-  animation: ps-float-b 5.2s ease-in-out infinite;
-}
-
-.ps-coin-br-2 {
-  width: clamp(120px, 16vw, 220px);
-  bottom: -95px;
-  right: 15%;
-  transform: rotate(18deg);
-  animation: ps-float-a 4.8s ease-in-out infinite;
-}
-
-/* ---------- Centered Content ---------- */
-.ps-center {
+/* Centered vertical stack */
+.ps-container {
   position: relative;
-  z-index: 5;
-  flex: 1;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  padding: 20px 24px clamp(52px, 10vh, 96px);
   text-align: center;
-  box-sizing: border-box;
 }
 
-.ps-pay-lockup {
+/* Countdown */
+.ps-redirect-text {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #2f5b35;
+}
+
+.ps-redirect-text strong {
+  font-weight: 800;
+  color: #125824;
+}
+
+/* Heading with underline & burst rays */
+.ps-heading-wrap {
+  position: relative;
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.ps-pay-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background-color: #0b0d0b;
-  color: #ffffff;
-  font-size: 20px;
-  font-weight: 900;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-
-.ps-pay-word {
-  font-size: 26px;
-  font-weight: 900;
-  letter-spacing: -0.6px;
-  color: #0b0d0b;
-  line-height: 1;
+  margin-bottom: 6px;
 }
 
 .ps-title {
-  margin: 0 0 12px;
-  font-size: clamp(32px, 5.2vw, 60px);
-  font-weight: 900;
-  letter-spacing: -1.4px;
-  line-height: 1.08;
-  color: #0b0d0b;
-}
-
-.ps-subtitle {
-  margin: 0 0 24px;
-  max-width: 520px;
-  font-size: clamp(14px, 1.8vw, 17px);
-  font-weight: 600;
-  color: rgba(11, 13, 11, 0.78);
-  line-height: 1.5;
-}
-
-/* Optional Receipt Card */
-.ps-receipt {
-  margin: 0 0 24px;
-  padding: 14px 22px;
-  background-color: rgba(255, 255, 255, 0.92);
-  border: 2.5px solid #0b0d0b;
-  border-radius: 14px;
-  box-shadow: 4px 4px 0 #0b0d0b;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 16px 28px;
-}
-
-.ps-receipt-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.ps-receipt-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
-  color: #555956;
-}
-
-.ps-receipt-value {
-  font-size: 14px;
+  margin: 0;
+  font-size: clamp(28px, 5vw, 38px);
   font-weight: 800;
-  color: #0b0d0b;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: -0.6px;
+  color: #0e4f20;
+  line-height: 1.15;
 }
 
-/* CTA Buttons */
-.ps-actions {
+.ps-burst {
+  position: absolute;
+  top: -14px;
+  right: -36px;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+}
+
+.ps-underline {
+  width: clamp(140px, 36vw, 210px);
+  height: 12px;
+  margin-top: 2px;
+}
+
+/* Generated 3D illustration */
+.ps-hero-wrap {
+  width: 100%;
+  max-width: 470px;
+  margin: 4px auto 12px;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
-  gap: 12px;
+  align-items: center;
 }
 
-.ps-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 12px 26px;
-  border-radius: 999px;
-  font-size: 14.5px;
-  font-weight: 800;
-  text-decoration: none;
-  border: 2.5px solid #0b0d0b;
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
+.ps-hero-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 18px;
+  mix-blend-mode: multiply;
+}
+
+/* Receipt Card */
+.ps-card {
+  width: 100%;
+  max-width: 460px;
+  background-color: #fbfcfa;
+  border-radius: 18px;
+  padding: 24px 28px 20px;
+  box-shadow: 0 12px 32px rgba(14, 79, 32, 0.08);
+  text-align: left;
   box-sizing: border-box;
 }
 
-.ps-btn-black {
-  background-color: #0b0d0b;
-  color: #ffffff;
-  box-shadow: 4px 4px 0 rgba(11, 13, 11, 0.25);
+.ps-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
 }
 
-.ps-btn-black:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 rgba(11, 13, 11, 0.28);
+.ps-merchant {
+  font-size: 22px;
+  font-weight: 800;
+  color: #16181d;
+  letter-spacing: -0.3px;
 }
 
-.ps-btn-light {
-  background-color: #ffffff;
-  color: #0b0d0b;
-  box-shadow: 3px 3px 0 #0b0d0b;
+.ps-amount {
+  font-size: 22px;
+  font-weight: 800;
+  color: #16181d;
 }
 
-.ps-btn-light:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 #0b0d0b;
+.ps-date {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
 }
 
-.ps-btn:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 #0b0d0b;
+.ps-method-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14.5px;
+  color: #374151;
 }
 
-/* ---------- Animations ---------- */
-@keyframes ps-float-a {
-  0%, 100% {
-    transform: translateY(0px) rotate(-14deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(-11deg);
-  }
+.ps-method-label {
+  font-weight: 500;
+  color: #4b5563;
 }
 
-@keyframes ps-float-b {
-  0%, 100% {
-    transform: translateY(0px) rotate(12deg);
-  }
-  50% {
-    transform: translateY(-12px) rotate(15deg);
-  }
+.ps-method-pipe {
+  color: #9ca3af;
 }
 
-@keyframes ps-drop-bounce {
-  0%, 100% {
-    transform: translateY(-6px);
-  }
-  50% {
-    transform: translateY(8px);
-  }
+.ps-payment-id {
+  font-weight: 600;
+  color: #111827;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  word-break: break-all;
+}
+
+.ps-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  border-radius: 6px;
+  color: #374151;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ps-copy-btn:hover {
+  background-color: #eef2ef;
+  color: #0e4f20;
+}
+
+.ps-divider {
+  border: 0;
+  border-top: 1.5px dashed #d7ddd8;
+  margin: 18px 0 14px;
+}
+
+.ps-support-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.ps-info-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #4b5563;
+  color: #4b5563;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.ps-support-link {
+  color: #111827;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ps-support-link:hover {
+  text-decoration: underline;
+}
+
+/* Secured by Razorpay footer */
+.ps-secured {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.ps-rzp-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-style: italic;
+  font-size: 15.5px;
+  color: #0c2651;
+}
+
+.ps-rzp-logo strong {
+  font-weight: 800;
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {
-  .ps-coin-left-back {
-    left: 2%;
-    top: 12%;
+@media (max-width: 520px) {
+  .ps-page {
+    padding: 20px 14px;
   }
 
-  .ps-coin-left-front {
-    left: -12%;
-    top: 26%;
+  .ps-redirect-text {
+    font-size: 14.5px;
   }
 
-  .ps-coin-stack-wrap {
-    right: -4%;
-    top: 6%;
+  .ps-burst {
+    right: -24px;
+    top: -12px;
+    width: 24px;
+    height: 24px;
   }
 
-  .ps-coin-br-2 {
-    display: none;
-  }
-}
-
-@media (max-width: 600px) {
-  .ps-topbar {
-    padding: 16px 18px;
+  .ps-hero-wrap {
+    max-width: 340px;
   }
 
-  .ps-topbar-sep,
-  .ps-topbar-tag {
-    display: none;
+  .ps-card {
+    padding: 20px 18px 18px;
+    border-radius: 16px;
   }
 
-  .ps-topbar-pill {
-    padding: 7px 14px;
-    font-size: 12px;
+  .ps-merchant,
+  .ps-amount {
+    font-size: 19px;
   }
 
-  .ps-coin-left-back {
-    width: 115px;
-    top: 11%;
-    left: -18px;
-  }
-
-  .ps-coin-left-front {
-    width: 125px;
-    top: 22%;
-    left: 24px;
-  }
-
-  .ps-coin-stack-wrap {
-    width: 175px;
-    top: 10%;
-    right: -28px;
-  }
-
-  .ps-coin-br-1 {
-    width: 140px;
-    bottom: -60px;
-    right: -35px;
-  }
-
-  .ps-center {
-    padding: 20px 18px 56px;
-  }
-
-  .ps-receipt {
-    width: 100%;
-    padding: 14px 16px;
-    gap: 12px 20px;
-  }
-
-  .ps-actions {
-    width: 100%;
-    flex-direction: column;
-  }
-
-  .ps-btn {
-    width: 100%;
-    max-width: 280px;
+  .ps-support-row {
+    font-size: 13px;
   }
 }
