@@ -10,6 +10,7 @@ import Cart from './features/cart/pages/Cart.jsx';
 import Applayout from './Applayout.jsx';
 import NotFound from './features/shared/pages/NotFound.jsx';
 import Terms from './features/auth/pages/Terms.jsx';
+import Paymentsuccess from './features/cart/pages/Paymentsuccess.jsx';
 const AllRoutes = () => {
   return (
     <Routes>
@@ -80,6 +81,7 @@ const AllRoutes = () => {
       />
       <Route 
        path="/terms" element={<Terms/>}/>
+      <Route path="/payment-success" element={<Paymentsuccess />} />
     </Routes>
   );
 };

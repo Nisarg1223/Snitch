@@ -174,6 +174,7 @@ const Cart = () => {
           if (result?.success) {
             showToast('Payment Successful!');
             await handleGetCart(); // refreshes empty cart
+            navigate('/payment-success', { state: { payment: result.payment } });
           } else {
             showToast('⚠️ Payment verification failed');
           }
