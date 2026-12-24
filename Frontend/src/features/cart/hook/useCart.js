@@ -7,6 +7,7 @@ import {
     DecrementCartItemApi,
     DeleteCartItemApi ,
     createCartOrder,
+    verifyPayment
 } from '../service/cart.service.js';
 import { 
     addItems, 
@@ -85,6 +86,11 @@ export const useCart = () => {
         return data.order;
 
     }
+
+    const handleVerifyCartPayment = useCallback(async (paymentData) => {
+  const data = await verifyPayment(paymentData);
+  return data;
+}, []);
     return {
         cartItems,
         cartCount,
@@ -95,6 +101,7 @@ export const useCart = () => {
         handleIncrementCartItem,
         handleDecrementCartItem,
         handleDeleteCartItem,
-        handleCreateCartOrder
+        handleCreateCartOrder,
+        handleVerifyCartPayment
     };
 };

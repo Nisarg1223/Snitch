@@ -41,7 +41,8 @@ const Cart = () => {
     handleIncrementCartItem,
     handleDecrementCartItem,
     handleDeleteCartItem,
-    handleCreateCartOrder
+    handleCreateCartOrder,
+    handleVerifyCartPayment
   } = useCart();
 
   const [loading, setLoading] = useState(true);
@@ -146,20 +147,40 @@ const Cart = () => {
   //   // Future checkout flow hook / route
   // };
 
-   async function handleCheckOut(){
+   async function handleCheckOut() {
+  try {
     const order = await handleCreateCartOrder();
-    console.log(order);
+    if (!order?.id) {
+      showToast('⚠️ Could not create order');
+      return;
+    }
 
-     const options = {
-      key: "rzp_test_U3gWjNnaVSn2gq",
-      amount: order.amount, // Amount in paise
+    const options = {
+      key: 'rzp_test_U3gWjNnaVSn2gq',
+      amount: order.amount,
       currency: order.currency,
-      name: "Snitch",
-      description: "Test Transaction",
-      order_id: order.id, // Generate order_id on server
-      handler: (response) => {
-        console.log(response);
-        alert("Payment Successful!");
+      name: 'Snitch',
+      description: 'Order Payment',
+      order_id: order.id, // ✅ real variable, NOT "order.id"
+      handler: async (response) => {
+        console.log('Razorpay response:', response);
+        try {
+          const result = await handleVerifyCartPayment({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
+          });
+
+          if (result?.success) {
+            showToast('Payment Successful!');
+            await handleGetCart(); // refreshes empty cart
+          } else {
+            showToast('⚠️ Payment verification failed');
+          }
+        } catch (err) {
+          console.error('Verification failed:', err?.response?.data || err);
+          showToast(err?.response?.data?.message || '⚠️ Payment verification error');
+        }
       },
       prefill: {
         name: user?.fullname,
@@ -167,13 +188,17 @@ const Cart = () => {
         contact: user?.contact,
       },
       theme: {
-        color: "#F37254",
+        color: '#F37254',
       },
     };
 
     const razorpayInstance = new Razorpay(options);
     razorpayInstance.open();
-   }
+  } catch (err) {
+    console.error('Checkout error:', err);
+    showToast('⚠️ Failed to start payment');
+  }
+}
   return (
     <div className="amz-cart-root">
       {/* Toast Alert */}
