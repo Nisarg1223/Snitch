@@ -268,6 +268,233 @@
   font-weight: 800;
 }
 
+/* ---------- Floating 3D Gold Coins & Sparkles Layer ---------- */
+.ps-coins-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ps-coin {
+  position: absolute;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: saturate(1.12) brightness(1.03);
+  user-select: none;
+  will-change: transform;
+}
+
+/* Left side cluster */
+.ps-coin-l1 {
+  width: clamp(82px, 10.5vw, 152px);
+  top: 48%;
+  left: -2.2%;
+  filter: blur(1.4px);
+  animation: ps-coin-drift-a 5.4s ease-in-out infinite;
+}
+
+.ps-coin-l2 {
+  width: clamp(56px, 6.2vw, 94px);
+  top: 44%;
+  left: 16%;
+  animation: ps-coin-drift-b 4.8s ease-in-out infinite;
+}
+
+.ps-coin-l3 {
+  width: clamp(46px, 5vw, 76px);
+  top: 63%;
+  left: 10%;
+  animation: ps-coin-drift-a 5.9s ease-in-out infinite 0.4s;
+}
+
+.ps-coin-l4 {
+  width: clamp(72px, 7.6vw, 114px);
+  top: 69%;
+  left: 18%;
+  animation: ps-coin-drift-b 5.1s ease-in-out infinite 0.8s;
+}
+
+.ps-coin-l5 {
+  width: clamp(104px, 12.8vw, 185px);
+  bottom: -6%;
+  left: 2%;
+  filter: blur(1.8px);
+  animation: ps-coin-drift-a 6.2s ease-in-out infinite 0.2s;
+}
+
+/* Right side cluster */
+.ps-coin-r1 {
+  width: clamp(82px, 9.6vw, 140px);
+  top: -3%;
+  right: 9%;
+  animation: ps-coin-drift-b 5.3s ease-in-out infinite;
+}
+
+.ps-coin-r2 {
+  width: clamp(92px, 11vw, 162px);
+  top: 22%;
+  right: -2.5%;
+  animation: ps-coin-drift-a 5.7s ease-in-out infinite 0.5s;
+}
+
+.ps-coin-r3 {
+  width: clamp(60px, 6.4vw, 98px);
+  top: 32%;
+  right: 17%;
+  animation: ps-coin-drift-b 4.7s ease-in-out infinite 0.3s;
+}
+
+.ps-coin-r4 {
+  width: clamp(48px, 5vw, 74px);
+  top: 41%;
+  right: 11%;
+  animation: ps-coin-drift-a 6s ease-in-out infinite 0.7s;
+}
+
+.ps-coin-r5 {
+  width: clamp(76px, 8.2vw, 124px);
+  top: 52%;
+  right: 14%;
+  animation: ps-coin-drift-b 5.5s ease-in-out infinite 0.2s;
+}
+
+/* Sparkles, dots & tiny confetti flecks */
+.ps-spark {
+  position: absolute;
+  font-size: 20px;
+  line-height: 1;
+  color: #55d66b;
+  animation: ps-twinkle 3.2s ease-in-out infinite;
+}
+
+.ps-spark-1 {
+  top: 40%;
+  left: 19%;
+  color: #d9a734;
+  font-size: 22px;
+}
+
+.ps-spark-2 {
+  top: 76%;
+  left: 27%;
+  font-size: 16px;
+  animation-delay: 0.7s;
+}
+
+.ps-spark-3 {
+  top: 15%;
+  right: 8%;
+  color: #d9a734;
+  font-size: 24px;
+  animation-delay: 0.4s;
+}
+
+.ps-spark-4 {
+  top: 35%;
+  right: 8%;
+  color: #d9a734;
+  font-size: 24px;
+  animation-delay: 1s;
+}
+
+.ps-dot {
+  position: absolute;
+  border-radius: 50%;
+  background-color: #4acb62;
+}
+
+.ps-dot-1 { width: 8px; height: 8px; top: 30%; left: 22%; }
+.ps-dot-2 { width: 6px; height: 6px; top: 56%; left: 16%; }
+.ps-dot-3 { width: 8px; height: 8px; top: 19%; right: 20%; }
+.ps-dot-4 { width: 6px; height: 6px; top: 61%; right: 23%; }
+
+.ps-confetti {
+  position: absolute;
+  width: 12px;
+  height: 7px;
+  border-radius: 2px;
+  transform: rotate(-28deg);
+}
+
+.ps-conf-1 { top: 45%; left: 9%; background-color: #f0b93c; }
+.ps-conf-2 { top: 42%; right: 3%; background-color: #35b950; transform: rotate(22deg); }
+.ps-conf-3 { top: 27%; right: 13%; background-color: #f0b93c; transform: rotate(15deg); }
+
+@keyframes ps-coin-drift-a {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(4deg);
+  }
+}
+
+@keyframes ps-coin-drift-b {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-4deg);
+  }
+}
+
+@keyframes ps-twinkle {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .ps-coin-l2,
+  .ps-coin-l3,
+  .ps-coin-r3,
+  .ps-coin-r4 {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 600px) {
+  .ps-coin-l2,
+  .ps-coin-l3,
+  .ps-coin-l4,
+  .ps-coin-r3,
+  .ps-coin-r4,
+  .ps-coin-r5,
+  .ps-spark-2,
+  .ps-conf-3 {
+    display: none;
+  }
+
+  .ps-coin-l1 {
+    width: 68px;
+    left: -18px;
+  }
+
+  .ps-coin-l5 {
+    width: 82px;
+    left: -12px;
+  }
+
+  .ps-coin-r1 {
+    width: 70px;
+    right: -10px;
+  }
+
+  .ps-coin-r2 {
+    width: 74px;
+    right: -16px;
+  }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 520px) {
   .ps-page {

@@ -38,6 +38,36 @@ const Paymentsuccess = () => {
       <div className="ps-blob ps-blob-tl" aria-hidden="true" />
       <div className="ps-blob ps-blob-br" aria-hidden="true" />
 
+      {/* Floating 3D gold coins & celebratory sparkles (transparent PNG asset) */}
+      <div className="ps-coins-layer" aria-hidden="true">
+        {/* Left side coins */}
+        <img src="/gold-coin.png" alt="" className="ps-coin ps-coin-l1" />
+        <img src="/gold-coin.png" alt="" className="ps-coin ps-coin-l2" />
+        <img src="/gold-coin.png" alt="" className="ps-coin ps-coin-l3" />
+        <img src="/gold-coin.png" alt="" className="ps-coin ps-coin-l4" />
+        <img src="/gold-coin.png" alt="" className="ps-coin ps-coin-l5" />
+
+        {/* Right side coins */}
+        <img src="/gold-coin.png" alt="" className="ps-coin ps-coin-r1" />
+        <img src="/gold-coin.png" alt="" className="ps-coin ps-coin-r2" />
+        <img src="/gold-coin.png" alt="" className="ps-coin ps-coin-r3" />
+        <img src="/gold-coin.png" alt="" className="ps-coin ps-coin-r4" />
+        <img src="/gold-coin.png" alt="" className="ps-coin ps-coin-r5" />
+
+        {/* Gold & green sparkles + confetti specks */}
+        <span className="ps-spark ps-spark-1">✦</span>
+        <span className="ps-spark ps-spark-2">✦</span>
+        <span className="ps-spark ps-spark-3">✦</span>
+        <span className="ps-spark ps-spark-4">✦</span>
+        <span className="ps-dot ps-dot-1" />
+        <span className="ps-dot ps-dot-2" />
+        <span className="ps-dot ps-dot-3" />
+        <span className="ps-dot ps-dot-4" />
+        <span className="ps-confetti ps-conf-1" />
+        <span className="ps-confetti ps-conf-2" />
+        <span className="ps-confetti ps-conf-3" />
+      </div>
+
       <main className="ps-container">
         {/* Bold heading with playful green underline & burst lines */}
         <div className="ps-heading-wrap">
